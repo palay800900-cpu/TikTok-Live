@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မနက်ခင်း ဓမ္မမိတ်ဆုံ - Interactive Dhamma Hall Live</title>
+  <!-- Tailwind CSS for responsive layout & UI controls -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Myanmar Unicode Fonts (Noto Sans Myanmar & Padauk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-light: #fde68a;
+      --gold-mid: #f59e0b;
+      --gold-dark: #b45309;
+      --teak-dark: #291509;
+      --teak-mid: #45210b;
+      --yawgi-brown: #6b3e26;
+      --yawgi-dark: #4a2816;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      background-color: #140a04;
+      color: #fffbeb;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* 9:16 Portrait Stage (Responsive for both OBS 1080x1920 and Desktop Preview) */
+    #stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100vh * 9 / 16);
+      max-height: 100vh;
+      aspect-ratio: 9 / 16;
+      background: radial-gradient(circle at 50% 22%, #78350f 0%, #451a03 48%, #1c0a02 100%);
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+      border-left: 1px solid rgba(251, 191, 36, 0.15);
+      border-right: 1px solid rgba(251, 191, 36, 0.15);
+    }
+
+    /* Warm Teakwood Pillars & Traditional Architecture Overlay */
+    .hall-pillars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(28, 10, 2, 0.85) 0%, transparent 10%, transparent 90%, rgba(28, 10, 2, 0.85) 100%),
+        repeating-linear-gradient(0deg, rgba(251, 191, 36, 0.03) 0px, rgba(251, 191, 36, 0.03) 2px, transparent 2px, transparent 28px);
+      z-index: 1;
+    }
+
+    /* Sacred Aura behind Sayadaw */
+    .sacred-aura {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, rgba(245, 158, 11, 0.18) 45%, transparent 72%);
+      animation: pulseAura 4.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: translateX(-50%) scale(0.96); opacity: 0.85; }
+      50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+    }
+
+    /* Sayadaw gentle preaching/breathing motion */
+    .sayadaw-body {
+      animation: sayadawPreach 5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes sayadawPreach {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(0.6deg); }
+    }
+
+    /* Floating Golden Dust Particles */
+    .dust-particle {
+      position: absolute;
+      background: radial-gradient(circle, #fef08a 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      animation: floatDust linear infinite;
+      z-index: 3;
+    }
+
+    @keyframes floatDust {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      25% { opacity: 0.75; }
+      75% { opacity: 0.55; }
+      100% { transform: translateY(-160px) scale(1.1); opacity: 0; }
+    }
+
+    /* Dhamma Hall Carpet / Mat Area (Lower 64%) */
+    #dhamma-mat {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64%;
+      background: linear-gradient(180deg, #5c1d16 0%, #43120d 35%, #2b0906 100%);
+      border-top: 4px solid #d97706;
+      box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.65);
+      z-index: 4;
+    }
+
+    /* Traditional woven mat pattern */
+    #dhamma-mat::before {
+      content: "";
+      position: absolute;
+      inset: 6px 0 0 0;
+      border-top: 2px dashed rgba(253, 224, 71, 0.35);
+      background-image:
+        radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, transparent 15%, transparent 85%, rgba(0, 0, 0, 0.25) 100%);
+      background-size: 24px 24px, 100% 100%;
+      pointer-events: none;
+    }
+
+    /* Viewer Avatar Container */
+    .viewer-avatar {
+      position: absolute;
+      width: 78px;
+      height: 112px;
+      transform: translate(-50%, -100%);
+      transition: left 2.4s cubic-bezier(0.25, 0.85, 0.35, 1), top 2.4s cubic-bezier(0.25, 0.85, 0.35, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    /* Walking bounce animation */
+    .viewer-avatar.walking .avatar-figure {
+      animation: walkBounce 0.36s ease-in-out infinite alternate;
+    }
+
+    @keyframes walkBounce {
+      0% { transform: translateY(0px) rotate(-2.5deg); }
+      100% { transform: translateY(-5px) rotate(2.5deg); }
+    }
+
+    /* Sitting meditation gentle sway */
+    .viewer-avatar.sitting .avatar-figure {
+      animation: meditateSway 3.8s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes meditateSway {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-1.5px) scaleY(1.015); }
+    }
+
+    /* Name Pill Badge */
+    .name-badge {
+      background: rgba(28, 12, 4, 0.86);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef3c7;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      max-width: 115px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      z-index: 5;
+    }
+
+    /* Golden VIP Badge for Gift Senders */
+    .viewer-avatar.vip .name-badge {
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 50%, #b45309 100%);
+      border: 1.5px solid #fef08a;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+    }
+
+    /* Speech Bubble for Comments */
+    .speech-bubble {
+      position: absolute;
+      bottom: 108%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: #fffbeb;
+      color: #451a03;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 50;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #f59e0b transparent transparent transparent;
+    }
+
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Profile Avatar Circle */
+    .profile-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #fbbf24;
+      overflow: hidden;
+      background: #78350f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 3;
+      margin-bottom: -5px;
+    }
+
+    .viewer-avatar.vip .profile-ring {
+      border: 2.5px solid #fef08a;
+      box-shadow: 0 0 12px #fbbf24;
+    }
+
+    .profile-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Gift Candle & Lotus Offering beside VIP avatar */
+    .offering-prop {
+      position: absolute;
+      bottom: 2px;
+      right: -12px;
+      animation: candleFlicker 1.8s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9));
+    }
+
+    @keyframes candleFlicker {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Floating Celebration Banner */
+    #welcome-toast {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dhamma Audio Wave Bars */
+    .wave-bar {
+      width: 3px;
+      background: #fde047;
+      border-radius: 99px;
+      animation: wavePulse 1.1s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes wavePulse {
+      0% { height: 4px; opacity: 0.5; }
+      100% { height: 14px; opacity: 1; }
+    }
+
+    /* Sparkle rise effect */
+    .merit-sparkle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      animation: riseFade 2.2s ease-out forwards;
+      z-index: 60;
+    }
+
+    @keyframes riseFade {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-75px) scale(1.25); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main 9:16 Live Stage -->
+  <div id="stage-wrapper">
+    <div class="hall-pillars"></div>
+    <div class="sacred-aura"></div>
+    <div id="dust-container"></div>
+
+    <!-- Top Header Banner -->
+    <div class="relative z-20 pt-4 px-4 flex flex-col items-center">
+      <div class="w-full bg-gradient-to-r from-amber-950/90 via-amber-900/95 to-amber-950/90 border border-amber-400/50 rounded-2xl px-3 py-2.5 shadow-lg backdrop-blur-sm text-center">
+        <div class="flex items-center justify-center gap-2 text-amber-300 text-xs font-bold tracking-wide">
+          <div class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <span>မနက်ခင်း ဓမ္မမိတ်ဆုံ • တရားတော်နာယူကြပါစို့</span>
+        </div>
+        <div class="mt-1 flex items-center justify-between text-[11px] text-amber-100/90 px-1">
+          <span class="flex items-center gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            တရားနာယူနေသူ: <strong id="listener-count" class="text-amber-300 font-bold">0</strong> ဦး
+          </span>
+          <span class="text-amber-200/80">🙏 Comment မှာ "သာဓု" ရေးပါ</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Event Notification Toast -->
+      <div id="welcome-toast" class="mt-2.5 opacity-0 -translate-y-3 pointer-events-none w-full max-w-[94%] bg-amber-950/90 border border-amber-300/60 rounded-xl px-3 py-2 shadow-xl text-center">
+        <p id="welcome-toast-text" class="text-xs font-semibold text-amber-100 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Upper Sanctuary: Burmese Pulpit (ပလ္လင်တော်) & Sayadaw Illustration -->
+    <div class="relative z-10 w-full flex flex-col items-center justify-end" style="height: 24%; margin-top: 2%;">
+      <svg viewBox="0 0 360 210" class="w-full max-w-[340px] h-auto overflow-visible drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="45%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+          <linearGradient id="robeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b91c1c"/>
+            <stop offset="50%" stop-color="#7f1d1d"/>
+            <stop offset="100%" stop-color="#450a0a"/>
+          </linearGradient>
+          <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+            <stop offset="65%" stop-color="#fbbf24" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Sacred Halo behind Sayadaw -->
+        <circle cx="180" cy="82" r="56" fill="url(#haloGrad)" />
+        <circle cx="180" cy="82" r="44" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>
+
+        <!-- Traditional Burmese White/Gold Umbrella (ထီးဖြူတော်) -->
+        <g transform="translate(180, 14)">
+          <line x1="0" y1="0" x2="0" y2="145" stroke="url(#goldGrad)" stroke-width="3"/>
+          <path d="M -52 18 Q 0 -10 52 18 Z" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M -42 18 Q 0 24 42 18" fill="none" stroke="#fbbf24" stroke-width="2"/>
+          <polygon points="0,-8 -4,2 4,2" fill="#f59e0b"/>
+        </g>
+
+        <!-- Ornamental Golden Pulpit Backrest (ပလ္လင်နောက်မှီ) -->
+        <path d="M 118 155 L 125 65 Q 180 28 235 65 L 242 155 Z" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2"/>
+        <path d="M 128 152 L 134 72 Q 180 42 226 72 L 232 152 Z" fill="#451a03"/>
+
+        <!-- Sayadaw (Serene Cartoon Monk Preaching) -->
+        <g class="sayadaw-body">
+          <!-- Shoulders & Maroon Robe (သင်္ကန်းတော်) -->
+          <path d="M 142 146 Q 146 105 180 105 Q 214 105 218 146 Z" fill="url(#robeGrad)" stroke="#450a0a" stroke-width="1.5"/>
+          <!-- Robe folds -->
+          <path d="M 155 112 Q 180 128 212 122" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.45"/>
+          <path d="M 150 126 Q 182 140 215 135" fill="none" stroke="#fca5a5" stroke-width="1.2" opacity="0.35"/>
+
+          <!-- Head -->
+          <circle cx="180" cy="84" r="21" fill="#f3c69f" stroke="#c28558" stroke-width="1.2"/>
+          <!-- Ears -->
+          <ellipse cx="158" cy="85" rx="3.5" ry="6" fill="#eab68a"/>
+          <ellipse cx="202" cy="85" rx="3.5" ry="6" fill="#eab68a"/>
+          <!-- Serene Closed/Downcast Peaceful Eyes -->
+          <path d="M 170 83 Q 174 86 177 83" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M 183 83 Q 186 86 190 83" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Gentle Compassionate Smile -->
+          <path d="M 175 92 Q 180 96 185 92" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Traditional Palm-leaf Fan (ယပ်တောင်) held peacefully -->
+          <g transform="translate(205, 118) rotate(14)">
+            <ellipse cx="0" cy="-14" rx="11" ry="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <line x1="0" y1="1" x2="0" y2="26" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Golden Throne Base (ပလ္လင်ခုံတော်) -->
+        <rect x="104" y="146" width="152" height="16" rx="6" fill="url(#goldGrad)" stroke="#78350f" stroke-width="1.5"/>
+        <rect x="92" y="162" width="176" height="24" rx="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+        <rect x="106" y="167" width="148" height="14" rx="4" fill="url(#goldGrad)" opacity="0.85"/>
+
+        <!-- Left & Right Lotus Flower Vases + Candles (ပန်းအိုးနှင့် ဆီမီး) -->
+        <g transform="translate(68, 154)">
+          <path d="M -8 32 L -11 16 Q 0 10 11 16 L 8 32 Z" fill="url(#goldGrad)"/>
+          <circle cx="-5" cy="9" r="6" fill="#f472b6"/>
+          <circle cx="5" cy="9" r="6" fill="#fbcfe8"/>
+          <circle cx="0" cy="4" r="7" fill="#f9a8d4"/>
+        </g>
+        <g transform="translate(292, 154)">
+          <path d="M -8 32 L -11 16 Q 0 10 11 16 L 8 32 Z" fill="url(#goldGrad)"/>
+          <circle cx="-5" cy="9" r="6" fill="#f472b6"/>
+          <circle cx="5" cy="9" r="6" fill="#fbcfe8"/>
+          <circle cx="0" cy="4" r="7" fill="#f9a8d4"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Lower Sanctuary: Dhamma Hall Mat where Viewers Sit -->
+    <div id="dhamma-mat">
+      <!-- Subtle Center Offering Table (ဆွမ်းတော်/ဆီမီးခုံ) -->
+      <div class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-1 rounded-full bg-amber-950/70 border border-amber-500/30 text-[10px] text-amber-200/80 pointer-events-none">
+        <span>🪷 ပန်း</span>
+        <span>🕯️ ဆီမီး</span>
+        <span>💧 ရေချမ်း</span>
+      </div>
+
+      <!-- Container where Avatars walk and sit -->
+      <div id="avatars-layer" class="relative w-full h-full"></div>
+    </div>
+
+    <!-- Bottom Subtle Watermark / Call to Action -->
+    <div class="absolute bottom-2.5 left-0 right-0 z-30 flex justify-center pointer-events-none px-3">
+      <div class="bg-black/55 backdrop-blur-sm border border-amber-400/30 rounded-full px-3.5 py-1 text-[10px] text-amber-200/90">
+        ✨ Follow သို့မဟုတ် Comment ရေးပြီး ဓမ္မာရုံထဲ ဝင်ရောက်တရားနာပါ
+      </div>
+    </div>
+
+    <!-- Toggle Button for Control Panel (Hidden easily for clean stream) -->
+    <button
+      id="toggle-controls-btn"
+      title="Control Panel အဖွင့်/အပိတ် (Key: H)"
+      class="absolute top-3 right-3 z-50 w-7 h-7 rounded-full bg-amber-950/80 hover:bg-amber-800 border border-amber-400/50 text-amber-200 flex items-center justify-center text-xs shadow-md transition"
+    >
+      ⚙️
+    </button>
+
+    <!-- Collapsible Streamer Control & Test Panel -->
+    <div
+      id="control-panel"
+      class="absolute bottom-11 left-3 right-3 z-50 bg-stone-950/95 border border-amber-500/50 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md text-xs transition-all duration-300"
+    >
+      <div class="flex items-center justify-between border-b border-amber-500/25 pb-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-300">🎛️ Live ထိန်းချုပ်ခန်း</span>
+          <span id="ws-status" class="px-2 py-0.5 rounded-full text-[10px] bg-stone-800 text-stone-300 border border-stone-600">
+            TikFinity: ချိတ်ဆက်နေသည်...
+          </span>
+        </div>
+        <button id="close-panel-btn" class="text-amber-300/80 hover:text-white px-1.5 py-0.5 rounded bg-amber-900/40 text-[11px]">
+          ဖျောက်မည် (H)
+        </button>
+      </div>
+
+      <!-- Quick Simulation Buttons -->
+      <div class="grid grid-cols-3 gap-2 mb-2.5">
+        <button
+          onclick="simulateRandomEvent('follow')"
+          class="bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-semibold py-2 px-2 rounded-xl shadow transition text-[11px]"
+        >
+          ➕ Test Follow
+        </button>
+        <button
+          onclick="simulateRandomEvent('comment')"
+          class="bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-semibold py-2 px-2 rounded-xl shadow transition text-[11px]"
+        >
+          💬 Test သာဓု
+        </button>
+        <button
+          onclick="simulateRandomEvent('gift')"
+          class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold py-2 px-2 rounded-xl shadow transition text-[11px]"
+        >
+          🪷 Test Gift
+        </button>
+      </div>
+
+      <!-- Manual Viewer Input -->
+      <div class="flex gap-1.5 mb-2.5">
+        <input
+          id="manual-name"
+          type="text"
+          placeholder="နာမည် (ဥပမာ- မေသူ)"
+          class="w-1/3 bg-stone-900 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-amber-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"
+        />
+        <input
+          id="manual-comment"
+          type="text"
+          placeholder="စာသား (ဥပမာ- သာဓုပါဘုရား)"
+          class="flex-1 bg-stone-900 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-amber-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"
+        />
+        <button
+          onclick="handleManualSubmit()"
+          class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg transition"
+        >
+          ထည့်မည်
+        </button>
+      </div>
+
+      <!-- Footer Utilities: Bell Sound & Clear Hall -->
+      <div class="flex items-center justify-between pt-1 border-t border-amber-500/20 text-[11px]">
+        <label class="flex items-center gap-1.5 cursor-pointer text-amber-200">
+          <input id="chime-toggle" type="checkbox" class="accent-amber-500 rounded" />
+          <span>🔔 ကြေးစည်သံ ဖွင့်မည်</span>
+        </label>
+        <button
+          onclick="clearHall()"
+          class="text-rose-300 hover:text-rose-200 underline"
+        >
+          ဓမ္မာရုံ ရှင်းလင်းမည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Interactive Dhamma Hall Live Game Logic
+     * Supports TikFinity Local WebSocket (ws://localhost:21213/) + Manual/Test Controls
+     */
+
+    const avatarsLayer = document.getElementById('avatars-layer');
+    const listenerCountEl = document.getElementById('listener-count');
+    const welcomeToast = document.getElementById('welcome-toast');
+    const welcomeToastText = document.getElementById('welcome-toast-text');
+    const controlPanel = document.getElementById('control-panel');
+    const wsStatusEl = document.getElementById('ws-status');
+    const chimeToggle = document.getElementById('chime-toggle');
+
+    // Track active viewers in the hall: Map<userId, ViewerObject>
+    const activeViewers = new Map();
+    const MAX_CAPACITY = 36; // Maximum seated avatars on the mat at once
+    let toastTimeout = null;
+
+    // Sample Myanmar names & Dhamma comments for testing
+    const sampleMyanmarUsers = [
+      { name: 'မောင်မောင်', gender: 'male' },
+      { name: 'မေသူ', gender: 'female' },
+      { name: 'ကိုကျော်', gender: 'male' },
+      { name: 'စုစု', gender: 'female' },
+      { name: 'အောင်အောင်', gender: 'male' },
+      { name: 'သီတာ', gender: 'female' },
+      { name: 'မင်းခန့်', gender: 'male' },
+      { name: 'ခင်နှင်းဝေ', gender: 'female' },
+      { name: 'ဇော်မျိုး', gender: 'male' },
+      { name: 'အိအိမွန်', gender: 'female' },
+      { name: 'ရန်ကုန်သားလေး', gender: 'male' },
+      { name: 'မန္တလေးသူ', gender: 'female' }
+    ];
+
+    const sampleComments = [
+      'သာဓု... သာဓု... သာဓု 🙏',
+      'မင်္ဂလာနံနက်ခင်းပါ 🙏',
+      'တရားတော် နာယူနေပါတယ်',
+      'ကိုယ်စိတ်နှစ်ဖြာ ကျန်းမာကြပါစေ',
+      'သာဓုခေါ်ဆိုပါတယ် ဘုရား 🙏',
+      'အေးချမ်းလိုက်တာနော် ✨'
+    ];
+
+    // Pre-calculated grid of comfortable meditation mat spots (percentages inside #dhamma-mat)
+    const seatSlots = [];
+    (function generateMatSeats() {
+      const rows = 5;
+      const cols = 6;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          // Stagger alternate rows for natural visibility of faces
+          const offsetX = (r % 2 === 1) ? 4 : -4;
+          const x = 14 + (c * (72 / (cols - 1))) + offsetX + (Math.random() * 2 - 1);
+          const y = 24 + (r * 16.5) + (Math.random() * 2 - 1);
+          seatSlots.push({ id: `${r}-${c}`, x, y, occupiedBy: null });
+        }
+      }
+    })();
+
+    // Create floating golden dust motes for serene atmosphere
+    (function createDustParticles() {
+      const container = document.getElementById('dust-container');
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dust-particle';
+        const size = 2 + Math.random() * 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${15 + Math.random() * 65}%`;
+        dot.style.animationDuration = `${5 + Math.random() * 7}s`;
+        dot.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(dot);
+      }
+    })();
+
+    // Gentle Synthesized Temple Bell / Meditation Chime (Web Audio API)
+    function playGentleChime(isGift = false) {
+      if (!chimeToggle.checked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const freqs = isGift ? [523.25, 659.25, 783.99, 1046.5] : [528, 792];
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.12 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 1.8);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.12);
+          osc.stop(now + idx * 0.12 + 1.9);
+        });
+      } catch (e) {
+        // Ignore audio context errors if blocked before user gesture
+      }
+    }
+
+    // Show top banner toast notification
+    function showToast(message) {
+      welcomeToastText.textContent = message;
+      welcomeToast.classList.remove('opacity-0', '-translate-y-3');
+      welcomeToast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        welcomeToast.classList.remove('opacity-100', 'translate-y-0');
+        welcomeToast.classList.add('opacity-0', '-translate-y-3');
+      }, 4200);
+    }
+
+    // Find an available seat or recycle the oldest viewer's seat
+    function acquireSeat(userId) {
+      // Check if user already has a seat
+      const existing = seatSlots.find(s => s.occupiedBy === userId);
+      if (existing) return existing;
+
+      // Find free seats (prefer front-to-back or random available)
+      const freeSeats = seatSlots.filter(s => s.occupiedBy === null);
+      if (freeSeats.length > 0) {
+        const chosen = freeSeats[Math.floor(Math.random() * freeSeats.length)];
+        chosen.occupiedBy = userId;
+        return chosen;
+      }
+
+      // Hall is full: politely replace the earliest seated viewer
+      const oldestKey = activeViewers.keys().next().value;
+      if (oldestKey) {
+        const oldViewer = activeViewers.get(oldestKey);
+        const recycledSeat = oldViewer.seat;
+        if (oldViewer.el) oldViewer.el.remove();
+        activeViewers.delete(oldestKey);
+        recycledSeat.occupiedBy = userId;
+        return recycledSeat;
+      }
+      return seatSlots[0];
+    }
+
+    // Generate SVG for Yawgi Cartoon Body (Walking vs Sitting Anjali Mudra)
+    function getYawgiBodySVG(state = 'walking', isVip = false) {
+      const sashColor = isVip ? '#f59e0b' : '#78350f';
+      if (state === 'walking') {
+        return `
+          <svg viewBox="0 0 64 68" class="w-14 h-14 overflow-visible drop-shadow-[0_4px_5px_rgba(0,0,0,0.65)]">
+            <!-- White Yawgi Blouse/Shirt -->
+            <path d="M 18 10 Q 32 6 46 10 L 50 34 L 14 34 Z" fill="#fffbeb" stroke="#d6d3d1" stroke-width="1.2"/>
+            <!-- Traditional Brown Yawgi Shawl / Sash (ယောဂီတဘက်) -->
+            <path d="M 20 9 L 44 34 L 36 34 L 16 14 Z" fill="${sashColor}"/>
+            <!-- Arms swinging gently -->
+            <path d="M 16 14 L 10 30" stroke="#f3c69f" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M 48 14 L 54 30" stroke="#f3c69f" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Yawgi Longyi / Skirt -->
+            <rect x="16" y="33" width="32" height="24" rx="4" fill="#5c2d16" stroke="#3b1a0a" stroke-width="1.2"/>
+            <line x1="32" y1="34" x2="32" y2="57" stroke="#3b1a0a" stroke-width="1" opacity="0.5"/>
+            <!-- Feet -->
+            <ellipse cx="24" cy="60" rx="5" ry="3" fill="#eab68a"/>
+            <ellipse cx="40" cy="60" rx="5" ry="3" fill="#eab68a"/>
+          </svg>
+        `;
+      } else {
+        // Sitting cross-legged with palms together in prayer (လက်အုပ်ချီ တရားနာနေပုံ)
+        return `
+          <svg viewBox="0 0 72 62" class="w-16 h-14 overflow-visible drop-shadow-[0_4px_6px_rgba(0,0,0,0.75)]">
+            <!-- Crossed legs in Yawgi Longyi -->
+            <ellipse cx="36" cy="49" rx="26" ry="9" fill="#4a220e" stroke="#291105" stroke-width="1.3"/>
+            <path d="M 14 48 Q 36 40 58 48" fill="none" stroke="#7c3f20" stroke-width="1.5"/>
+            <!-- White Yawgi Top -->
+            <path d="M 20 12 Q 36 8 52 12 L 55 42 L 17 42 Z" fill="#fffbeb" stroke="#d6d3d1" stroke-width="1.2"/>
+            <!-- Traditional Brown Yawgi Shawl -->
+            <path d="M 22 11 L 48 41 L 39 41 L 18 16 Z" fill="${sashColor}"/>
+            <!-- Arms folded forward in Anjali Mudra (လက်အုပ်ချီ) -->
+            <path d="M 19 18 Q 22 32 33 30" fill="none" stroke="#fffbeb" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 53 18 Q 50 32 39 30" fill="none" stroke="#fffbeb" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Pressed Palms (Anjali hands) -->
+            <path d="M 36 20 Q 32 27 34 33 L 38 33 Q 40 27 36 20 Z" fill="#f3c69f" stroke="#b47b52" stroke-width="1"/>
+          </svg>
+        `;
+      }
+    }
+
+    // Spawn golden sparkles around an avatar
+    function spawnSparkles(xPercent, yPercent, emoji = '✨') {
+      for (let i = 0; i < 5; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'merit-sparkle';
+        sp.textContent = emoji;
+        sp.style.left = `calc(${xPercent}% + ${(Math.random() * 44 - 22)}px)`;
+        sp.style.top = `calc(${yPercent}% - ${20 + Math.random() * 25}px)`;
+        sp.style.animationDelay = `${i * 0.12}s`;
+        avatarsLayer.appendChild(sp);
+        setTimeout(() => sp.remove(), 2400);
+      }
+    }
+
+    /**
+     * Core Handler: Adds or updates a viewer in the Dhamma Hall
+     * @param {Object} data - { id, name, avatarUrl, type: 'follow'|'comment'|'gift', comment }
+     */
+    function handleViewerEvent(data) {
+      const userId = data.id || data.name;
+      const cleanName = (data.name || 'ဓမ္မမိတ်ဆွေ').trim();
+      const eventType = data.type || 'follow';
+      const isGift = eventType === 'gift';
+
+      let viewer = activeViewers.get(userId);
+
+      if (!viewer) {
+        // New viewer entering the hall
+        const seat = acquireSeat(userId);
+        const enterFromLeft = Math.random() > 0.5;
+        const startX = enterFromLeft ? -8 : 108;
+        const startY = Math.min(92, Math.max(25, seat.y + (Math.random() * 10 - 5)));
+
+        const el = document.createElement('div');
+        el.className = `viewer-avatar walking ${isGift ? 'vip' : ''}`;
+        el.style.left = `${startX}%`;
+        el.style.top = `${startY}%`;
+        el.style.zIndex = Math.round(seat.y);
+
+        // Initials fallback if no TikTok profile URL is provided
+        const initial = cleanName.charAt(0);
+        const colors = ['#b45309', '#047857', '#1d4ed8', '#7e22ce', '#be123c'];
+        const bgCol = colors[cleanName.length % colors.length];
+
+        const avatarContent = data.avatarUrl
+          ? `<img src="${data.avatarUrl}" alt="${cleanName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span style="display:none; background:${bgCol};" class="w-full h-full items-center justify-center text-xs font-bold text-white">${initial}</span>`
+          : `<span style="background:${bgCol};" class="w-full h-full flex items-center justify-center text-xs font-bold text-white">${initial}</span>`;
+
+        el.innerHTML = `
+          <div class="speech-bubble"></div>
+          <div class="name-badge">
+            <span class="vip-icon">${isGift ? '👑' : '🙏'}</span>
+            <span>${cleanName}</span>
+          </div>
+          <div class="avatar-figure flex flex-col items-center relative">
+            <div class="profile-ring">${avatarContent}</div>
+            <div class="body-slot">${getYawgiBodySVG('walking', isGift)}</div>
+            <div class="offering-slot"></div>
+          </div>
+        `;
+
+        avatarsLayer.appendChild(el);
+
+        viewer = {
+          id: userId,
+          name: cleanName,
+          seat,
+          el,
+          isSeated: false,
+          isVip: isGift,
+          bubbleTimer: null
+        };
+        activeViewers.set(userId, viewer);
+        updateListenerCount();
+
+        // Trigger smooth walk to assigned mat spot on next frame
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.style.left = `${seat.x}%`;
+            el.style.top = `${seat.y}%`;
+          });
+        });
+
+        // Transition from walking to sitting Anjali Mudra upon arrival
+        setTimeout(() => {
+          if (!activeViewers.has(userId)) return;
+          viewer.isSeated = true;
+          el.classList.remove('walking');
+          el.classList.add('sitting');
+          el.querySelector('.body-slot').innerHTML = getYawgiBodySVG('sitting', viewer.isVip);
+          if (viewer.isVip) {
+            attachOfferingProp(viewer);
+          }
+        }, 2350);
+      }
+
+      // Handle specific event effects (Comment bubble, Gift VIP upgrade, Welcome toast)
+      if (eventType === 'follow') {
+        playGentleChime(false);
+        showToast(`🙏 မင်္ဂလာနံနက်ခင်းပါ "${cleanName}" ရေ... တရားနာယူရန် ကြိုဆိုပါတယ်`);
+        showSpeechBubble(viewer, 'မင်္ဂလာနံနက်ခင်းပါ 🙏');
+      } else if (eventType === 'comment') {
+        const text = data.comment ? data.comment : 'သာဓု... သာဓု... သာဓု 🙏';
+        showSpeechBubble(viewer, text);
+        if (text.includes('သာဓု')) {
+          spawnSparkles(viewer.seat.x, viewer.seat.y, '🙏');
+        }
+      } else if (eventType === 'gift') {
+        viewer.isVip = true;
+        viewer.el.classList.add('vip');
+        viewer.el.querySelector('.vip-icon').textContent = '👑';
+        if (viewer.isSeated) {
+          viewer.el.querySelector('.body-slot').innerHTML = getYawgiBodySVG('sitting', true);
+          attachOfferingProp(viewer);
+        }
+        playGentleChime(true);
+        spawnSparkles(viewer.seat.x, viewer.seat.y, '🪷');
+        showToast(`✨ သာဓု... သာဓု... "${cleanName}" ၏ ပန်း၊ ဆီမီး ဒါနကုသိုလ် ✨`);
+        showSpeechBubble(viewer, 'ပန်းနှင့် ဆီမီး ပူဇော်ပါသည် 🪷');
+      }
+    }
+
+    function attachOfferingProp(viewer) {
+      const slot = viewer.el.querySelector('.offering-slot');
+      if (slot && !slot.innerHTML) {
+        slot.innerHTML = `<div class="offering-prop text-sm" title="ပန်းနှင့် ဆီမီး ပူဇော်ခြင်း">🕯️🪷</div>`;
+      }
+    }
+
+    function showSpeechBubble(viewer, text) {
+      const bubble = viewer.el.querySelector('.speech-bubble');
+      bubble.textContent = text;
+      bubble.classList.add('show');
+      clearTimeout(viewer.bubbleTimer);
+      viewer.bubbleTimer = setTimeout(() => {
+        bubble.classList.remove('show');
+      }, 4500);
+    }
+
+    function updateListenerCount() {
+      listenerCountEl.textContent = activeViewers.size;
+    }
+
+    function clearHall() {
+      avatarsLayer.innerHTML = '';
+      activeViewers.clear();
+      seatSlots.forEach(s => (s.occupiedBy = null));
+      updateListenerCount();
+      showToast('ဓမ္မာရုံ နေရာများ ပြန်လည်ရှင်းလင်းပြီးပါပြီ');
+    }
+
+    // --- Testing & Manual Streamer Controls ---
+    function simulateRandomEvent(type) {
+      // If comment is tested and there are already seated viewers, 60% chance an existing viewer speaks
+      if (type === 'comment' && activeViewers.size > 0 && Math.random() < 0.6) {
+        const viewersArr = Array.from(activeViewers.values());
+        const randomExisting = viewersArr[Math.floor(Math.random() * viewersArr.length)];
+        const randomMsg = sampleComments[Math.floor(Math.random() * sampleComments.length)];
+        handleViewerEvent({
+          id: randomExisting.id,
+          name: randomExisting.name,
+          type: 'comment',
+          comment: randomMsg
+        });
+        return;
+      }
+
+      const sample = sampleMyanmarUsers[Math.floor(Math.random() * sampleMyanmarUsers.length)];
+      const uniqueSuffix = Math.floor(10 + Math.random() * 89);
+      const comment = sampleComments[Math.floor(Math.random() * sampleComments.length)];
+
+      handleViewerEvent({
+        id: `${sample.name}_${uniqueSuffix}`,
+        name: sample.name,
+        type,
+        comment
+      });
+    }
+
+    function handleManualSubmit() {
+      const nameInput = document.getElementById('manual-name');
+      const commentInput = document.getElementById('manual-comment');
+      const name = nameInput.value.trim() || 'ဓမ္မမိတ်ဆွေ';
+      const comment = commentInput.value.trim();
+
+      handleViewerEvent({
+        id: name,
+        name,
+        type: comment ? 'comment' : 'follow',
+        comment: comment || 'မင်္ဂလာနံနက်ခင်းပါ 🙏'
+      });
+
+      nameInput.value = '';
+      commentInput.value = '';
+    }
+
+    // Toggle Control Panel visibility (Button or 'H' key)
+    function toggleControlPanel() {
+      controlPanel.classList.toggle('hidden');
+    }
+    document.getElementById('toggle-controls-btn').addEventListener('click', toggleControlPanel);
+    document.getElementById('close-panel-btn').addEventListener('click', toggleControlPanel);
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'h' && document.activeElement.tagName !== 'INPUT') {
+        toggleControlPanel();
+      }
+    });
+
+    // --- TikFinity Local WebSocket Integration (ws://localhost:21213/) ---
+    function connectTikFinity() {
+      try {
+        const ws = new WebSocket('ws://localhost:21213/');
+
+        ws.onopen = () => {
+          wsStatusEl.textContent = 'TikFinity: ချိတ်ဆက်ပြီး ●';
+          wsStatusEl.className = 'px-2 py-0.5 rounded-full text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-500/50';
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const payload = JSON.parse(event.data);
+            const evType = payload.event;
+            const d = payload.data || {};
+            const userId = d.uniqueId || d.userId || d.nickname;
+            const nickname = d.nickname || d.uniqueId || 'ဓမ္မမိတ်ဆွေ';
+            const avatarUrl = d.profilePictureUrl || '';
+
+            if (evType === 'chat') {
+              handleViewerEvent({
+                id: userId,
+                name: nickname,
+                avatarUrl,
+                type: 'comment',
+                comment: d.comment || 'သာဓု 🙏'
+              });
+            } else if (evType === 'follow' || evType === 'share' || evType === 'member') {
+              handleViewerEvent({
+                id: userId,
+                name: nickname,
+                avatarUrl,
+                type: 'follow'
+              });
+            } else if (evType === 'gift') {
+              handleViewerEvent({
+                id: userId,
+                name: nickname,
+                avatarUrl,
+                type: 'gift'
+              });
+            }
+          } catch (err) {
+            // Ignore non-JSON heartbeat messages
+          }
+        };
+
+        ws.onclose = () => {
+          wsStatusEl.textContent = 'TikFinity: မချိတ်ဆက်ရသေးပါ';
+          wsStatusEl.className = 'px-2 py-0.5 rounded-full text-[10px] bg-stone-800 text-stone-400 border border-stone-600';
+          // Auto-retry connection every 6 seconds
+          setTimeout(connectTikFinity, 6000);
+        };
+
+        ws.onerror = () => {
+          ws.close();
+        };
+      } catch (e) {
+        // Fallback when running standalone without TikFinity
+      }
+    }
+
+    // Start automatic TikFinity listener & spawn 2 peaceful initial demo listeners on load
+    window.onload = () => {
+      connectTikFinity();
+      setTimeout(() => simulateRandomEvent('follow'), 600);
+      setTimeout(() => simulateRandomEvent('comment'), 1600);
+    };
+  </script>
+</body>
+</html>

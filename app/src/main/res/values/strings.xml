@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Dhamma Live</string>
+
+    <!-- Navigation -->
+    <string name="nav_live_hall">Live Hall</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_stream_log">Stream &amp; Log</string>
+
+    <!-- Live Stage Header & Banner -->
+    <string name="hall_banner_title">မနက်ခင်း ဓမ္မမိတ်ဆုံ • တရားတော်နာယူကြပါစို့</string>
+    <string name="hall_listeners_label">တရားနာယူနေသူ</string>
+    <string name="hall_listeners_unit">ဦး</string>
+    <string name="hall_comment_prompt">Comment မှာ \"သာဓု\" ရေးပါ</string>
+    <string name="hall_offering_strip">🪷 ပန်း   •   🕯️ ဆီမီး   •   💧 ရေချမ်း</string>
+    <string name="hall_footer_cta">Follow သို့မဟုတ် Comment ရေးပြီး ဓမ္မာရုံထဲ ဝင်ရောက်တရားနာပါ</string>
+
+    <!-- Controls & Actions -->
+    <string name="cd_toggle_controls">Toggle streamer controls</string>
+    <string name="cd_toggle_chime">Toggle temple chime audio</string>
+    <string name="cd_fullscreen_stage">Toggle clean stage mode</string>
+    <string name="controls_title">Live ထိန်းချုပ်ခန်း (Controls)</string>
+    <string name="btn_test_follow">+ Follow</string>
+    <string name="btn_test_comment">💬 သာဓု</string>
+    <string name="btn_test_gift">🪷 Gift</string>
+    <string name="btn_test_like">❤️ Likes</string>
+    <string name="hint_viewer_name">Viewer name (e.g. မေသူ)</string>
+    <string name="hint_viewer_comment">Comment (e.g. သာဓုပါဘုရား)</string>
+    <string name="btn_send_viewer">Add</string>
+    <string name="btn_clear_hall">Clear Hall</string>
+    <string name="label_chime_sound">Temple Chime</string>
+    <string name="label_demo_mode">Demo Feed</string>
+
+    <!-- Connection Status -->
+    <string name="live_badge_active">LIVE</string>
+    <string name="live_badge_idle">IDLE</string>
+    <string name="cd_live_indicator_active">Live stream data is actively updating</string>
+    <string name="cd_live_indicator_idle">Stream data is currently idle</string>
+    <string name="status_connected">TikFinity Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnected">Offline</string>
+    <string name="status_demo">Demo Simulation</string>
+    <string name="status_error">Connection Error</string>
+
+    <!-- Analytics Screen -->
+    <string name="analytics_title">Audience &amp; Engagement</string>
+    <string name="analytics_subtitle">Real-time TikTok Live session telemetry</string>
+    <string name="kpi_room_viewers">Room Viewers</string>
+    <string name="kpi_seated_hall">Seated in Hall</string>
+    <string name="kpi_peak_concurrent">Peak Concurrent</string>
+    <string name="kpi_engagement_rate">Engagement Rate</string>
+    <string name="kpi_total_comments">Comments</string>
+    <string name="kpi_total_follows">Follows &amp; Shares</string>
+    <string name="kpi_total_gifts">Gifts &amp; Diamonds</string>
+    <string name="kpi_total_likes">Total Likes</string>
+    <string name="chart_velocity_title">Engagement Velocity</string>
+    <string name="chart_velocity_subtitle">Live events per 15s window</string>
+    <string name="chart_breakdown_title">Interaction Breakdown</string>
+    <string name="leaderboard_title">Top Contributors &amp; VIPs</string>
+    <string name="leaderboard_empty">No audience interactions yet. Connect TikFinity or simulate live events to see top contributors.</string>
+    <string name="btn_reset_stats">Reset Stats</string>
+
+    <!-- Stream & Log Screen -->
+    <string name="stream_title">TikFinity Bridge &amp; Live Log</string>
+    <string name="ws_endpoint_label">TikFinity WebSocket URL</string>
+    <string name="ws_endpoint_helper">Use ws://localhost:21213/ on emulator or your PC LAN IP (e.g. ws://192.168.1.10:21213/)</string>
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="label_auto_reconnect">Auto-Reconnect</string>
+    <string name="label_demo_stream">Auto-Demo Stream (Simulation Mode)</string>
+    <string name="filter_all">All</string>
+    <string name="filter_comments">Comments</string>
+    <string name="filter_follows">Follows</string>
+    <string name="filter_gifts">Gifts</string>
+    <string name="filter_likes">Likes</string>
+    <string name="log_empty">Waiting for live TikTok events…</string>
+</resources>

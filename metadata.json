@@ -1,0 +1,6 @@
+{
+  "name": "Dhamma Live",
+  "description": "TikTok Live stream viewer and interactive Dhamma hall with real-time engagement analytics and audience statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
